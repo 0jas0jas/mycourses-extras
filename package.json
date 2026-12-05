@@ -1,0 +1,27 @@
+{
+  "name": "mycourses-extras",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Companion to brightspace-mcp-server for McGill myCourses2: submit assignments, post to discussions, course -> Claude project folders",
+  "bin": {
+    "mycourses-extras": "src/index.ts"
+  },
+  "scripts": {
+    "start": "bun src/index.ts",
+    "status": "bun src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "inspect": "bunx @modelcontextprotocol/inspector bun src/index.ts",
+    "auth": "D2L_BASE_URL=https://mycourses2.mcgill.ca D2L_NO_UPDATE_CHECK=1 D2L_HEADLESS=false bun x brightspace-auth",
+    "brightspace": "D2L_BASE_URL=https://mycourses2.mcgill.ca D2L_NO_UPDATE_CHECK=1 bun node_modules/brightspace-mcp-server/build/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "brightspace-mcp-server": "5.13.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}
