@@ -11,33 +11,38 @@ A companion MCP server to [brightspace-mcp-server](https://github.com/RohanMuppa
 
 All reading is done by brightspace-mcp-server: grades, due dates, announcements, content, downloads, reading files, assignment details, discussions, and so on. Run both servers side by side; this one never duplicates its tools.
 
+## On Canvas instead?
+
+The same idea for Canvas LMS (set up for UMich, works for any Canvas school) is [canvas-extras](https://github.com/0jas0jas/canvas-extras). It pairs with canvas-lms-mcp and adds the course-to-Claude-project sync.
+
 ## Setup
 
 Everything runs on Bun; there's no npm or npx anywhere. brightspace-mcp-server is a pinned dependency of this project, so both servers always use the same version.
 
 1. Install, including brightspace-mcp-server 5.13.1:
    ```bash
-   cd /home/f1shf1sh/Documents/mycourses-mcp && bun install
+   git clone https://github.com/0jas0jas/mycourses-extras.git
+   cd mycourses-extras && bun install
    ```
 2. Sign in to myCourses2. A browser window opens; type your McGill login and do MFA there yourself (`D2L_HEADLESS=false`, so nothing is stored but the session):
    ```bash
    bun run auth
    ```
-3. Add both servers to Claude Code:
+3. Add both servers to Claude Code. Run these from the `mycourses-extras` folder; `$PWD` fills in its path:
    ```bash
-   claude mcp add --scope user brightspace -e D2L_BASE_URL=https://mycourses2.mcgill.ca -e D2L_NO_UPDATE_CHECK=1 -- bun /home/f1shf1sh/Documents/mycourses-mcp/node_modules/brightspace-mcp-server/build/index.js
+   claude mcp add --scope user brightspace -e D2L_BASE_URL=https://mycourses2.mcgill.ca -e D2L_NO_UPDATE_CHECK=1 -- bun "$PWD"/node_modules/brightspace-mcp-server/build/index.js
    ```
    ```bash
-   claude mcp add --scope user mycourses-extras -- bun /home/f1shf1sh/Documents/mycourses-mcp/src/index.ts
+   claude mcp add --scope user mycourses-extras -- bun "$PWD"/src/index.ts
    ```
-   For Claude Desktop, add this to `~/.config/Claude/claude_desktop_config.json`:
+   For Claude Desktop, add this to `claude_desktop_config.json`, with `/path/to/mycourses-extras` replaced by your folder:
    ```json
    "brightspace": {
      "command": "bun",
-     "args": ["/home/f1shf1sh/Documents/mycourses-mcp/node_modules/brightspace-mcp-server/build/index.js"],
+     "args": ["/path/to/mycourses-extras/node_modules/brightspace-mcp-server/build/index.js"],
      "env": { "D2L_BASE_URL": "https://mycourses2.mcgill.ca", "D2L_NO_UPDATE_CHECK": "1" }
    },
-   "mycourses-extras": { "command": "bun", "args": ["/home/f1shf1sh/Documents/mycourses-mcp/src/index.ts"] }
+   "mycourses-extras": { "command": "bun", "args": ["/path/to/mycourses-extras/src/index.ts"] }
    ```
 4. Check that it can see your session:
    ```bash

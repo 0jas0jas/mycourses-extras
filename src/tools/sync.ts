@@ -103,7 +103,7 @@ export async function syncCourse(c: Course, opts: { materials: boolean }): Promi
     `# ${c.name}
 
 This folder is a synced copy of the McGill myCourses2 course **${c.name}** (course id ${c.id}, code ${shortCode(c)}).
-Last synced: ${fmtDate(new Date().toISOString())}.
+Last synced: ${fmtDate(new Date().toISOString())}
 
 ## How to help with this course
 - Treat the files in \`materials/\` as the source of truth for course content. Cite the file (and slide/page) you used.
